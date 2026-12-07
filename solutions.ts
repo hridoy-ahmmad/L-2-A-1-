@@ -35,30 +35,6 @@ const concatenateArrays = <T>(...arrays: T[][]): T[] => {
 };
 
 // Problem 5:
-// Define an interface Course with the following properties:
-
-// title (string)
-// students (number)
-// isPublished (boolean)
-// Then, create a function getPopularCourses that accepts an array of Course objects and a minStudents number. The function should return a new array containing only the courses where isPublished is true and students is greater than or equal to minStudents.
-
-// Requirements:
-// Define the Course interface with the exact property names and types.
-// Do not mutate the original array.
-// // Sample Input:
-// const courses = [
-//   { title: "TypeScript Mastery", students: 120, isPublished: true },
-//   { title: "Draft Course", students: 200, isPublished: false },
-//   { title: "Basic HTML", students: 45, isPublished: true },
-//   { title: "Next.js Pro", students: 85, isPublished: true }
-// ];
-
-// getPopularCourses(courses, 80);
-
-// // Sample Output:
-// [
-//   { title: "TypeScript Mastery", students: 120, isPublished: true },
-//   { title: "Next.js Pro", students: 85, isPublished: true }
 
 interface Course {
   title: string;
@@ -77,14 +53,56 @@ const getPopularCourses = (
       return false;
     }
   });
-
   return popularCourses;
 };
 
-const courses = [
-  { title: "TypeScript Mastery", students: 120, isPublished: true },
-  { title: "Draft Course", students: 200, isPublished: false },
-  { title: "Basic HTML", students: 45, isPublished: true },
-  { title: "Next.js Pro", students: 85, isPublished: true }
-];
-console.log(courses);
+//  Problem 6:
+
+const pluckValues = <T, K extends keyof T>(items: T[], key: K): T[K][] => {
+  return items.map((item) => item[key]);
+};
+
+// Problem 7:
+
+class Employee {
+  protected name: string;
+  private baseSalary: number;
+
+  constructor(name: string, baseSalary: number) {
+    this.name = name;
+    this.baseSalary = baseSalary;
+  }
+
+  getDetails(): string {
+    const details = `Employee: ${this.name}, Base Salary: ${this.baseSalary}`;
+
+    return details;
+  }
+}
+
+class Manager extends Employee {
+  private department: string;
+  constructor(name: string, baseSalary: number, department: string) {
+    super(name, baseSalary);
+
+    this.department = department;
+  }
+  getRoleInfo(): string {
+    const roleInfo = `Manager of ${this.department}: ${this.name}`;
+
+    return roleInfo;
+  }
+}
+// Problem 8:
+
+const validateAgeAsync = async (age: number): Promise<string> => {
+  return new Promise((resolve, reject) => {
+    if (age >= 18) {
+      setTimeout(() => {
+        resolve("Access Granted");
+      }, 100);
+    } else {
+      reject(new Error("Access Denied: Must be 18 or older"));
+    }
+  });
+};
