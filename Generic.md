@@ -15,3 +15,6 @@ const getValue = <T>(value: T): T => {
 
 const numberValue = getValue<number>(100);
 const stringValue = getValue<string>("Hello");
+
+## Conclusion
+Generics কোডকে Reusable এবং Type-safe করে। Promise Asynchronous কাজের ফলাফল পরিচালনা করে। এই দুটি একসঙ্গে ব্যবহার করলে বিভিন্ন ধরনের Asynchronous Data সহজে পরিচালনা করা যায়। তাই TypeScript-এ দক্ষতা অর্জনের জন্য Generics এবং Promise<T> সম্পর্কে পরিষ্কার ধারণা থাকা প্রয়োজন।
